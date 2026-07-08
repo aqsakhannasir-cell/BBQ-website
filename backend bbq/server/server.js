@@ -15,7 +15,7 @@ const db = mysql.createPool({
   database: process.env.DB_NAME || 'khan_devlab_bbq'
 });
 
-// Function to Automatically Create Tables if not exist
+// Function to Automatically Create Tables if not exist (Updated with email and optional phone)
 const createTables = () => {
   const reservationTableQuery = `
     CREATE TABLE IF NOT EXISTS reservations (
@@ -29,13 +29,16 @@ const createTables = () => {
     );
   `;
 
+  // Updated orders table to include email and make phone optional (DEFAULT NULL)
   const orderTableQuery = `
     CREATE TABLE IF NOT EXISTS orders (
       id INT AUTO_INCREMENT PRIMARY KEY,
       customer_name VARCHAR(255) NOT NULL,
-      phone VARCHAR(50) NOT NULL,
+      email VARCHAR(255) NOT NULL,
+      phone VARCHAR(50) DEFAULT NULL,
       order_details TEXT NOT NULL,
       delivery_address TEXT NOT NULL,
+      quantity INT NOT NULL,
       order_status VARCHAR(50) DEFAULT 'Pending',
       created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     );
@@ -77,12 +80,12 @@ app.post('/api/reserve-table', (req, res) => {
   });
 });
 
-// 2. Online Order Route
+// 2. Online Order Route (Updated to accept email and quantity, phone is null)
 app.post('/api/place-order', (req, res) => {
-  const { name, phone, orderDetails, address } = req.body;
-  const query = 'INSERT INTO orders (customer_name, phone, order_details, delivery_address) VALUES (?, ?, ?, ?)';
+  const { name, email, orderDetails, address, quantity } = req.body;
+  const query = 'INSERT INTO orders (customer_name, email, phone, order_details, delivery_address, quantity) VALUES (?, ?, ?, ?, ?, ?)';
   
-  db.query(query, [name, phone, orderDetails, address], (err, result) => {
+  db.query(query, [name, email, null, orderDetails, address, quantity], (err, result) => {
     if (err) {
       res.status(500).json({ success: false, error: err.message });
     } else {

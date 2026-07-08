@@ -1,1 +1,52 @@
-@import "tailwindcss";
+/* Close button hover state */
+.bbq-close-btn:hover {
+  background-color: #ea580c !important;
+}
+
+/* Modal Inner Card Hover Effects */
+.bbq-modal-card {
+  transition: border-color 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+.bbq-modal-card:hover {
+  border-color: rgba(234, 88, 12, 0.4) !important;
+  box-shadow: 0 0 20px rgba(234, 88, 12, 0.15) !important;
+}
+
+/* FIX: Target the title inside the hover container properly with high specificity */
+.bbq-modal-card:hover .modal-card-title {
+  color: #fb923c !important;
+}
+
+/* Image Zoom Effect Rules */
+.modal-zoom-img {
+  transition: transform 0.3s ease-in-out !important;
+}
+
+.bbq-modal-card:hover .modal-zoom-img {
+  transform: scale(1.05) !important;
+}
+
+/* Premium Dark Custom Scrollbar for Popups */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(234, 88, 12, 0.3);
+  border-radius: 10px;
+  transition: background-color 0.2s;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #ea580c !important;
+}
+
+.transform-hover:hover {
+  transform: scale(1.03);
+}
